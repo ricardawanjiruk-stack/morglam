@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morgam | Professional Makeup Artist | Seattle, WA</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F5F0',
+            sand: '#E6DCCF',
+            gold: '#D4AF37',
+            champagne: '#F7E7CE',
+            taupe: '#483C32',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'sans-serif']
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Swiper.js for Carousel -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  
+  <!-- Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style id="app-style">
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #F8F5F0;
+      color: #483C32;
+    }
+    
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .hero-swiper {
+      height: 90vh;
+    }
+    
+    .hero-swiper .swiper-slide img, 
+    .hero-swiper .swiper-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-overlay {
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+    }
+    
+    .gold-accent {
+      color: #D4AF37;
+    }
+    
+    .btn-gold {
+      background-color: #D4AF37;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gold:hover {
+      background-color: #BF9B30;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    }
+    
+    .btn-outline-gold {
+      border: 2px solid #D4AF37;
+      color: #D4AF37;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-outline-gold:hover {
+      background-color: #D4AF37;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    }
+    
+    .nav-link {
+      position: relative;
+      color: #483C32;
+      text-decoration: none;
+      padding-bottom: 5px;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #D4AF37;
+      transition: width 0.3s;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .nav-link.active {
+      color: #D4AF37;
+    }
+    
+    .service-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .portfolio-item {
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .portfolio-item img,
+    .portfolio-item video {
+      transition: transform 0.5s ease;
+    }
+    
+    .portfolio-item:hover img,
+    .portfolio-item:hover video {
+      transform: scale(1.05);
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    
+    .testimonial-swiper {
+      padding-bottom: 50px;
+    }
+    
+    .swiper-pagination-bullet-active {
+      background-color: #D4AF37 !important;
+    }
+    
+    .terms-container {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 15px;
+    }
+    
+    #loader {
+      border-top-color: #D4AF37;
+    }
+    
+    /* Custom scroll bar */
+    .terms-container::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .terms-container::-webkit-scrollbar-track {
+      background: #F8F5F0;
+    }
+    
+    .terms-container::-webkit-scrollbar-thumb {
+      background-color: #D4AF37;
+      border-radius: 20px;
+    }
+    
+    /* Modal gallery */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.9);
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      height: 90%;
+    }
+    
+    .modal-image, .modal-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      z-index: 60;
+    }
+    
+    .modal-navigation {
+      position: absolute;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 55;
+    }
+    
+    .modal-nav-btn {
+      background-color: rgba(212, 175, 55, 0.7);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    
+    .modal-nav-btn:hover {
+      background-color: rgba(212, 175, 55, 1);
+    }
+    
+    .modal-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      background-color: rgba(0,0,0,0.7);
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-swiper {
+        height: 60vh;
+      }
+      
+      .modal-nav-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body class="relative">
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full bg-cream bg-opacity-95 shadow-md z-40 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <a href="#home" class="text-2xl md:text-3xl font-serif font-bold">
+          <span class="gold-accent">Morgam</span>
+        </a>
+        
+        <div class="hidden md:flex space-x-6 items-center">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#terms" class="nav-link">Terms</a>
+        </div>
+        
+        <button id="mobile-menu-button" class="md:hidden text-taupe">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream bg-opacity-95 w-full">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+        <a href="#home" class="nav-link active py-2">Home</a>
+        <a href="#about" class="nav-link py-2">About</a>
+        <a href="#services" class="nav-link py-2">Services</a>
+        <a href="#portfolio" class="nav-link py-2">Portfolio</a>
+        <a href="#testimonials" class="nav-link py-2">Testimonials</a>
+        <a href="#contact" class="nav-link py-2">Contact</a>
+        <a href="#terms" class="nav-link py-2">Terms</a>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Home Section with Hero Carousel -->
+  <section id="home" class="pt-16">
+    <!-- Hero Swiper -->
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <img src="https://cdn.pixabay.com/photo/2019/10/14/18/22/woman-4549339_1280.jpg" alt="Bridal makeup look" class="w-full h-full object-cover">
+          <div class="absolute inset-0 hero-overlay"></div>
+          <div class="absolute bottom-12 left-0 w-full text-white text-center">
+            <p class="text-xl md:text-2xl font-light">Bridal Perfection</p>
+          </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <img src="https://cdn.pixabay.com/photo/2016/11/29/03/35/beautiful-1867093_1280.jpg" alt="Editorial makeup look" class="w-full h-full object-cover">
+          <div class="absolute inset-0 hero-overlay"></div>
+          <div class="absolute bottom-12 left-0 w-full text-white text-center">
+            <p class="text-xl md:text-2xl font-light">Editorial Excellence</p>
+          </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <img src="https://cdn.pixabay.com/photo/2018/01/21/14/16/woman-3096664_1280.jpg" alt="Luxury glam makeup" class="w-full h-full object-cover">
+          <div class="absolute inset-0 hero-overlay"></div>
+          <div class="absolute bottom-12 left-0 w-full text-white text-center">
+            <p class="text-xl md:text-2xl font-light">Luxury Glam</p>
+          </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <img src="https://cdn.pixabay.com/photo/2017/08/06/12/52/woman-2592247_1280.jpg" alt="Natural beauty makeup" class="w-full h-full object-cover">
+          <div class="absolute inset-0 hero-overlay"></div>
+          <div class="absolute bottom-12 left-0 w-full text-white text-center">
+            <p class="text-xl md:text-2xl font-light">Natural Beauty Enhanced</p>
+          </div>
+        </div>
+      </div>
+      <!-- Add Pagination -->
+      <div class="swiper-pagination"></div>
+      <!-- Add Navigation -->
+      <div class="swiper-button-next text-white"></div>
+      <div class="swiper-button-prev text-white"></div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="container mx-auto px-4 py-12 text-center">
+      <h1 class="text-3xl md:text-5xl font-serif mb-4" data-aos="fade-up">
+        Enhancing Your Natural Beauty with <span class="gold-accent">Artistry & Precision</span>
+      </h1>
+      <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        Seattle-based professional makeup artist specializing in bridal, editorial, and luxury glam services
+      </p>
+      <div class="flex flex-col md:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+        <a href="#contact" class="btn-gold px-8 py-3 rounded-full font-semibold text-lg shadow-lg">Book Now</a>
+        <a href="#portfolio" class="btn-outline-gold px-8 py-3 rounded-full font-semibold text-lg">View Portfolio</a>
+        <a href="#portfolio" class="btn-outline-gold px-8 py-3 rounded-full font-semibold text-lg">Watch Videos</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-12" data-aos="fade-up">About <span class="gold-accent">Morgam</span></h2>
+      
+      <div class="flex flex-col md:flex-row gap-12 items-center">
+        <div class="md:w-1/2" data-aos="fade-right">
+          <img src="https://cdn.pixabay.com/photo/2019/08/02/08/12/makeup-artist-4379015_1280.jpg" alt="Morgam Professional Makeup Artist" class="rounded-lg shadow-xl w-full h-auto">
+        </div>
+        
+        <div class="md:w-1/2" data-aos="fade-left">
+          <h3 class="text-2xl md:text-3xl font-serif mb-4">Professional <span class="gold-accent">Artistry</span></h3>
+          <p class="mb-4 text-lg">
+            With over 8 years of experience in the beauty industry, I've developed a passionate commitment to enhancing each client's natural beauty through artful technique and premium products.
+          </p>
+          <p class="mb-4 text-lg">
+            My journey began at the prestigious Makeup Artistry Academy in Los Angeles, where I mastered both classic and contemporary techniques. Since then, I've continued to refine my craft through ongoing education with industry leaders.
+          </p>
+          <p class="mb-6 text-lg">
+            My philosophy centers on creating a personalized experience for each client, taking time to understand your unique features, preferences, and the specific occasion. Whether it's your wedding day, a photoshoot, or a special event, I'm dedicated to delivering flawless results that exceed expectations.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-champagne bg-opacity-30 p-4 rounded-lg">
+              <h4 class="font-serif text-lg font-medium mb-2">Certifications</h4>
+              <ul class="list-disc list-inside">
+                <li>Professional Makeup Artistry</li>
+                <li>Advanced Bridal Techniques</li>
+                <li>HD Photography Makeup</li>
+              </ul>
+            </div>
+            <div class="bg-champagne bg-opacity-30 p-4 rounded-lg">
+              <h4 class="font-serif text-lg font-medium mb-2">Specialties</h4>
+              <ul class="list-disc list-inside">
+                <li>Bridal Makeup</li>
+                <li>Editorial & Fashion</li>
+                <li>Special Occasion Glam</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-champagne bg-opacity-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-4" data-aos="fade-up">My <span class="gold-accent">Services</span></h2>
+      <p class="text-lg text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+        Tailored makeup services for every occasion, using premium products that enhance your unique beauty.
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Bridal Makeup -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden service-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://cdn.pixabay.com/photo/2016/11/29/13/25/attractive-1870016_1280.jpg" alt="Bridal Makeup" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-serif mb-3">Bridal Makeup</h3>
+            <p class="mb-4">Flawless, long-lasting makeup designed to look stunning both in person and in photographs. Includes pre-wedding consultation and trial.</p>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Duration:</span>
+              <span class="ml-2">90-120 minutes</span>
+            </div>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Starting at:</span>
+              <span class="ml-2 text-gold font-semibold">Contact for Quote</span>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-4 mt-4">
+              <h4 class="font-medium mb-2">Available Add-ons:</h4>
+              <ul class="list-disc list-inside text-sm">
+                <li>Premium lashes ($25)</li>
+                <li>Touch-up kit ($45)</li>
+                <li>Bridal party services</li>
+                <li>Travel fees (varies by location)</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="btn-gold w-full text-center rounded-md py-3 mt-6 block">Book Consultation</a>
+          </div>
+        </div>
+        
+        <!-- Editorial Makeup -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden service-card" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://cdn.pixabay.com/photo/2017/06/29/23/42/beauty-2456938_1280.jpg" alt="Editorial Makeup" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-serif mb-3">Editorial & Photoshoot</h3>
+            <p class="mb-4">Creative, high-impact looks designed specifically for the camera. Perfect for fashion shoots, portfolios, and creative collaborations.</p>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Duration:</span>
+              <span class="ml-2">60-120 minutes</span>
+            </div>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Starting at:</span>
+              <span class="ml-2 text-gold font-semibold">$150/hour</span>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-4 mt-4">
+              <h4 class="font-medium mb-2">Available Add-ons:</h4>
+              <ul class="list-disc list-inside text-sm">
+                <li>Custom lashes ($25)</li>
+                <li>Special effects ($75+)</li>
+                <li>Multiple looks ($75 per additional look)</li>
+                <li>Travel fees (varies by location)</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="btn-gold w-full text-center rounded-md py-3 mt-6 block">Book Now</a>
+          </div>
+        </div>
+        
+        <!-- Special Occasion Makeup -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden service-card" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://cdn.pixabay.com/photo/2017/06/29/23/42/cosmetics-2456935_1280.jpg" alt="Special Occasion Makeup" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-serif mb-3">Special Occasion</h3>
+            <p class="mb-4">Glamorous, event-appropriate makeup for galas, parties, proms, anniversaries, and other special events.</p>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Duration:</span>
+              <span class="ml-2">60-90 minutes</span>
+            </div>
+            <div class="mb-4">
+              <span class="text-sm font-medium text-gray-500">Starting at:</span>
+              <span class="ml-2 text-gold font-semibold">$125</span>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-4 mt-4">
+              <h4 class="font-medium mb-2">Available Add-ons:</h4>
+              <ul class="list-disc list-inside text-sm">
+                <li>Premium lashes ($25)</li>
+                <li>Touch-up kit ($35)</li>
+                <li>Group services (discount available)</li>
+                <li>Travel fees (varies by location)</li>
+              </ul>
+            </div>
+            
+            <a href="#contact" class="btn-gold w-full text-center rounded-md py-3 mt-6 block">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-4" data-aos="fade-up">My <span class="gold-accent">Portfolio</span></h2>
+      <p class="text-lg text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+        Browse my latest work by category. Click on any image or video to view in fullscreen.
+      </p>
+      
+      <!-- Portfolio Filter Tabs -->
+      <div class="flex justify-center mb-12" data-aos="fade-up" data-aos-delay="200">
+        <div class="inline-flex rounded-md overflow-hidden bg-white shadow">
+          <button class="portfolio-tab px-6 py-3 focus:outline-none active" data-category="all">All</button>
+          <button class="portfolio-tab px-6 py-3 focus:outline-none" data-category="bridal">Bridal</button>
+          <button class="portfolio-tab px-6 py-3 focus:outline-none" data-category="editorial">Editorial</button>
+          <button class="portfolio-tab px-6 py-3 focus:outline-none" data-category="special">Special Events</button>
+        </div>
+      </div>
+      
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="portfolio-grid">
+        <!-- Item 1 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="bridal" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://cdn.pixabay.com/photo/2016/11/29/06/46/adult-1867889_1280.jpg" alt="Bridal Makeup Look" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="editorial" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://cdn.pixabay.com/photo/2017/11/29/09/15/fashion-2985167_1280.jpg" alt="Editorial Makeup Look" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="special" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://cdn.pixabay.com/photo/2018/02/07/14/18/portrait-3137307_1280.jpg" alt="Special Occasion Makeup" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 4 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="bridal" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://cdn.pixabay.com/photo/2015/07/09/22/45/bride-838129_1280.jpg" alt="Bridal Natural Look" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 5 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="editorial" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://cdn.pixabay.com/photo/2019/07/17/16/11/model-4344025_1280.jpg" alt="Fashion Editorial Makeup" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 6 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="special" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://cdn.pixabay.com/photo/2017/09/01/21/53/blue-2705642_1280.jpg" alt="Glamour Makeup" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 7 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="bridal" data-aos="fade-up" data-aos-delay="300">
+          <img src="https://cdn.pixabay.com/photo/2019/02/09/16/12/beautiful-3985673_1280.jpg" alt="Classic Bridal Look" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+        
+        <!-- Item 8 -->
+        <div class="portfolio-item rounded-lg overflow-hidden shadow-lg" data-category="editorial" data-aos="fade-up" data-aos-delay="400">
+          <img src="https://cdn.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg" alt="Artistic Editorial" class="w-full h-80 object-cover">
+          <div class="portfolio-overlay">
+            <i class="fas fa-search-plus text-2xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-champagne bg-opacity-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-4" data-aos="fade-up">Client <span class="gold-accent">Testimonials</span></h2>
+      <p class="text-lg text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+        See what my clients have to say about their experiences.
+      </p>
+      
+      <div class="swiper testimonial-swiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper">
+          <!-- Testimonial 1 -->
+          <div class="swiper-slide">
+            <div class="bg-white rounded-lg shadow-lg p-8 mx-2 h-full flex flex-col">
+              <div class="mb-6 text-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="italic text-lg mb-6 flex-grow">
+                "Morgam did my makeup for my wedding day and I couldn't have been happier! She understood exactly what I wanted and made me feel so beautiful and confident. My makeup lasted all day and night, even through tears and dancing!"
+              </p>
+              <div class="flex items-center">
+                <div class="h-12 w-12 rounded-full bg-sand flex items-center justify-center text-gold font-semibold">
+                  JW
+                </div>
+                <div class="ml-4">
+                  <h4 class="font-medium">Jessica Williams</h4>
+                  <p class="text-sm text-gray-500">Bridal Client - May 2025</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Testimonial 2 -->
+          <div class="swiper-slide">
+            <div class="bg-white rounded-lg shadow-lg p-8 mx-2 h-full flex flex-col">
+              <div class="mb-6 text-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="italic text-lg mb-6 flex-grow">
+                "I hired Morgam for a photoshoot and the results were stunning. She has such an eye for detail and knows exactly how makeup will translate on camera. So professional and creative!"
+              </p>
+              <div class="flex items-center">
+                <div class="h-12 w-12 rounded-full bg-sand flex items-center justify-center text-gold font-semibold">
+                  AT
+                </div>
+                <div class="ml-4">
+                  <h4 class="font-medium">Aisha Thompson</h4>
+                  <p class="text-sm text-gray-500">Editorial Client - March 2025</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Testimonial 3 -->
+          <div class="swiper-slide">
+            <div class="bg-white rounded-lg shadow-lg p-8 mx-2 h-full flex flex-col">
+              <div class="mb-6 text-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="italic text-lg mb-6 flex-grow">
+                "Morgam did my makeup for a gala event and I received so many compliments! She really listens to what you want while also making expert suggestions. She's my go-to makeup artist for all special occasions now!"
+              </p>
+              <div class="flex items-center">
+                <div class="h-12 w-12 rounded-full bg-sand flex items-center justify-center text-gold font-semibold">
+                  LM
+                </div>
+                <div class="ml-4">
+                  <h4 class="font-medium">Lauren Martinez</h4>
+                  <p class="text-sm text-gray-500">Special Event Client - January 2025</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Testimonial 4 -->
+          <div class="swiper-slide">
+            <div class="bg-white rounded-lg shadow-lg p-8 mx-2 h-full flex flex-col">
+              <div class="mb-6 text-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p class="italic text-lg mb-6 flex-grow">
+                "Not only is Morgam incredibly talented, but she's also a pleasure to work with. She's calm, professional, and puts everyone at ease. My entire bridal party looked amazing and felt confident all day!"
+              </p>
+              <div class="flex items-center">
+                <div class="h-12 w-12 rounded-full bg-sand flex items-center justify-center text-gold font-semibold">
+                  KP
+                </div>
+                <div class="ml-4">
+                  <h4 class="font-medium">Kayla Peterson</h4>
+                  <p class="text-sm text-gray-500">Bridal Client - April 2025</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="py-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-4" data-aos="fade-up">Book Your <span class="gold-accent">Appointment</span></h2>
+      <p class="text-lg text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+        Fill out the form below to inquire about availability and services. I'll get back to you within 24-48 hours.
+      </p>
+      
+      <div class="flex flex-col md:flex-row gap-12">
+        <div class="md:w-1/2" data-aos="fade-right">
+          <form id="booking-form" class="bg-white rounded-lg shadow-lg p-8">
+            <div class="mb-6">
+              <label for="name" class="block mb-2 font-medium">Your Name *</label>
+              <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+            
+            <div class="mb-6">
+              <label for="email" class="block mb-2 font-medium">Email Address *</label>
+              <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+            
+            <div class="mb-6">
+              <label for="phone" class="block mb-2 font-medium">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+            
+            <div class="mb-6">
+              <label for="event-date" class="block mb-2 font-medium">Event Date *</label>
+              <input type="date" id="event-date" name="event-date" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+            
+            <div class="mb-6">
+              <label for="event-location" class="block mb-2 font-medium">Event Location *</label>
+              <input type="text" id="event-location" name="event-location" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+            
+            <div class="mb-6">
+              <label for="service-type" class="block mb-2 font-medium">Service Type *</label>
+              <select id="service-type" name="service-type" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+                <option value="" disabled selected>Select a service</option>
+                <option value="bridal">Bridal Makeup</option>
+                <option value="editorial">Editorial/Photoshoot Makeup</option>
+                <option value="special">Special Occasion Makeup</option>
+                <option value="other">Other (please specify)</option>
+              </select>
+            </div>
+            
+            <div class="mb-6">
+              <label for="message" class="block mb-2 font-medium">Additional Information</label>
+              <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+            </div>
+            
+            <button type="submit" id="submit-button" class="btn-gold w-full text-center rounded-md py-4 font-semibold text-lg">
+              Submit Inquiry
+            </button>
+            
+            <!-- Loading indicator -->
+            <div id="loader" class="hidden mt-4 w-12 h-12 rounded-full animate-spin border-4 border-solid border-gray-200 mx-auto"></div>
+            
+            <!-- Success message -->
+            <div id="success-message" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-md text-center">
+              Thank you for your inquiry! I'll be in touch within 24-48 hours.
+            </div>
+          </form>
+        </div>
+        
+        <div class="md:w-1/2" data-aos="fade-left">
+          <div class="bg-white rounded-lg shadow-lg p-8 h-full">
+            <h3 class="text-2xl font-serif mb-6">Contact <span class="gold-accent">Information</span></h3>
+            
+            <div class="mb-8">
+              <h4 class="font-semibold mb-2 flex items-center">
+                <i class="fas fa-phone-alt mr-3 text-gold"></i> Phone
+              </h4>
+              <a href="tel:2534026554" class="text-lg hover:text-gold transition-colors">253-402-6554</a>
+            </div>
+            
+            <div class="mb-8">
+              <h4 class="font-semibold mb-2 flex items-center">
+                <i class="fas fa-envelope mr-3 text-gold"></i> Email
+              </h4>
+              <a href="mailto:morgammua@gmail.com" class="text-lg hover:text-gold transition-colors">morgammua@gmail.com</a>
+            </div>
+            
+            <div class="mb-8">
+              <h4 class="font-semibold mb-2 flex items-center">
+                <i class="fas fa-map-marker-alt mr-3 text-gold"></i> Location
+              </h4>
+              <p class="text-lg">Seattle, Washington<br>Available for travel</p>
+            </div>
+            
+            <div class="mb-8">
+              <h4 class="font-semibold mb-2">Business Hours</h4>
+              <p class="text-lg">Monday - Saturday: 9:00 AM - 7:00 PM<br>Sunday: By appointment only</p>
+            </div>
+            
+            <div>
+              <h4 class="font-semibold mb-4">Follow Me</h4>
+              <div class="flex space-x-4">
+                <a href="javascript:void(0)" class="h-12 w-12 rounded-full bg-gold bg-opacity-20 flex items-center justify-center text-gold hover:bg-opacity-40 transition-all">
+                  <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="javascript:void(0)" class="h-12 w-12 rounded-full bg-gold bg-opacity-20 flex items-center justify-center text-gold hover:bg-opacity-40 transition-all">
+                  <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="javascript:void(0)" class="h-12 w-12 rounded-full bg-gold bg-opacity-20 flex items-center justify-center text-gold hover:bg-opacity-40 transition-all">
+                  <i class="fab fa-tiktok text-xl"></i>
+                </a>
+                <a href="javascript:void(0)" class="h-12 w-12 rounded-full bg-gold bg-opacity-20 flex items-center justify-center text-gold hover:bg-opacity-40 transition-all">
+                  <i class="fab fa-pinterest text-xl"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Terms & Conditions Section -->
+  <section id="terms" class="py-20 bg-champagne bg-opacity-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-serif text-center mb-4" data-aos="fade-up">Terms & <span class="gold-accent">Conditions</span></h2>
+      <p class="text-lg text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+        Please review the following terms before booking my services.
+      </p>
+      
+      <div class="bg-white rounded-lg shadow-lg p-8 terms-container" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-xl font-serif mb-4">Booking & Payments</h3>
+        <p class="mb-4">
+          A 50% non-refundable deposit is required to secure your appointment date. The remaining balance is due on the day of service. For weddings and large events, the final balance is due 7 days prior to the event date.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Cancellation Policy</h3>
+        <p class="mb-4">
+          - Cancellations made 30+ days before the event: Deposit can be transferred to a new date within 6 months.<br>
+          - Cancellations made 14-29 days before the event: Deposit is non-refundable and non-transferable.<br>
+          - Cancellations made less than 14 days before the event: Full payment is required.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Late Arrivals</h3>
+        <p class="mb-4">
+          If you are late to your appointment, your service time may be reduced to accommodate the next client's appointment. Full service fees still apply.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Health & Hygiene</h3>
+        <p class="mb-4">
+          Please inform me of any allergies or skin sensitivities prior to your appointment. I maintain professional standards of cleanliness and sanitize all tools between clients.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Trials</h3>
+        <p class="mb-4">
+          Bridal makeup trials are strongly recommended and are scheduled separately from the wedding day. Trial fees are not deducted from the wedding day balance.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Travel Fees</h3>
+        <p class="mb-4">
+          Travel within 15 miles of Seattle city center is complimentary. Beyond that, a fee of $0.75 per mile (round trip) applies. For destinations requiring air travel or overnight stays, additional fees will apply.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Early Morning Fee</h3>
+        <p class="mb-4">
+          Services starting before 7:00 AM are subject to an early morning fee of $50.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Photography & Social Media</h3>
+        <p class="mb-4">
+          By booking my services, you grant permission for me to use photos/videos of your makeup for promotional purposes on social media and my website. If you prefer not to be featured, please let me know in advance.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Additional Clients</h3>
+        <p class="mb-4">
+          Adding clients on the day of service is subject to time availability and cannot be guaranteed. It's best to finalize your party size when booking.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Service Guarantee</h3>
+        <p class="mb-4">
+          I am committed to your complete satisfaction. If you're unhappy with any aspect of your makeup application, please let me know immediately so I can make adjustments.
+        </p>
+        
+        <h3 class="text-xl font-serif mb-4">Contact</h3>
+        <p class="mb-4">
+          For any questions regarding these terms, please contact me at morgammua@gmail.com or 253-402-6554.
+        </p>
+        
+        <p class="text-sm text-gray-500 mt-8">
+          Last Updated: January 1, 2025
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-taupe text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-2xl font-serif mb-4 text-gold">Morgam</h3>
+          <p class="mb-4">Professional Makeup Artist based in Seattle, specializing in bridal, editorial, and special occasion makeup.</p>
+          <div class="flex space-x-4">
+            <a href="javascript:void(0)" class="text-white hover:text-gold transition-colors">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-gold transition-colors">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-gold transition-colors">
+              <i class="fab fa-tiktok text-xl"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white hover:text-gold transition-colors">
+              <i class="fab fa-pinterest text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-xl font-serif mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors">About</a></li>
+            <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+            <li><a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a></li>
+            <li><a href="#testimonials" class="hover:text-gold transition-colors">Testimonials</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
+            <li><a href="#terms" class="hover:text-gold transition-colors">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-xl font-serif mb-4">Contact Info</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <i class="fas fa-phone-alt mt-1 mr-3 text-gold"></i>
+              <span>253-402-6554</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-envelope mt-1 mr-3 text-gold"></i>
+              <span>morgammua@gmail.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3 text-gold"></i>
+              <span>Seattle, Washington<br>Available for travel</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+        <p>&copy; 2025 Morgam Makeup Artistry. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Portfolio Modal -->
+  <div id="portfolio-modal" class="modal-overlay hidden">
+    <div class="modal-close">
+      <i class="fas fa-times"></i>
+    </div>
+    <div class="modal-content">
+      <div id="modal-media-container">
+        <!-- Media will be injected here -->
+      </div>
+      <div class="modal-caption" id="modal-caption">
+        <!-- Caption will be injected here -->
+      </div>
+      <div class="modal-navigation">
+        <div class="modal-nav-btn prev">
+          <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="modal-nav-btn next">
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script id="app-script">
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+    
+    // Hero Swiper
+    const heroSwiper = new Swiper('.hero-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 0,
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+    
+    // Testimonial Swiper
+    const testimonialSwiper = new Swiper('.testimonial-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: {
+        delay: 6000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 30,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+      },
+    });
+    
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+    
+    // Navigation active link
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    function setActiveLink() {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (window.pageYOffset >= sectionTop - 300) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+    
+    // Shrink navbar on scroll
+    function handleScroll() {
+      const navbar = document.getElementById('navbar');
+      if (window.pageYOffset > 100) {
+        navbar.classList.add('py-2');
+        navbar.classList.remove('py-3');
+      } else {
+        navbar.classList.add('py-3');
+        navbar.classList.remove('py-2');
+      }
+      
+      setActiveLink();
+    }
+    
+    window.addEventListener('scroll', handleScroll);
+    
+    // Portfolio Filter
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+    
+    portfolioTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Update active tab
+        portfolioTabs.forEach(t => t.classList.remove('active', 'bg-gold', 'text-white'));
+        tab.classList.add('active', 'bg-gold', 'text-white');
+        
+        const category = tab.getAttribute('data-category');
+        
+        portfolioItems.forEach(item => {
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+    
+    // Portfolio Modal
+    const portfolioModal = document.getElementById('portfolio-modal');
+    const modalMediaContainer = document.getElementById('modal-media-container');
+    const modalCaption = document.getElementById('modal-caption');
+    let currentIndex = 0;
+    const portfolioImages = Array.from(document.querySelectorAll('.portfolio-item img, .portfolio-item video'));
+    
+    // Open modal when clicking on a portfolio item
+    portfolioItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        currentIndex = index;
+        openModal(currentIndex);
+      });
+    });
+    
+    function openModal(index) {
+      const mediaElement = portfolioImages[index];
+      const isVideo = mediaElement.tagName.toLowerCase() === 'video';
+      
+      modalMediaContainer.innerHTML = '';
+      
+      if (isVideo) {
+        const videoClone = mediaElement.cloneNode(true);
+        videoClone.classList.add('modal-video');
+        videoClone.controls = true;
+        modalMediaContainer.appendChild(videoClone);
+      } else {
+        const img = document.createElement('img');
+        img.src = mediaElement.src;
+        img.alt = mediaElement.alt;
+        img.classList.add('modal-image');
+        modalMediaContainer.appendChild(img);
+      }
+      
+      modalCaption.textContent = mediaElement.alt || '';
+      portfolioModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Close modal
+    document.querySelector('.modal-close').addEventListener('click', () => {
+      portfolioModal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+    
+    // Next image
+    document.querySelector('.modal-nav-btn.next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % portfolioImages.length;
+      openModal(currentIndex);
+    });
+    
+    // Previous image
+    document.querySelector('.modal-nav-btn.prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + portfolioImages.length) % portfolioImages.length;
+      openModal(currentIndex);
+    });
+    
+    // Close modal on escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        portfolioModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    });
+    
+    // Booking Form Submission
+    const bookingForm = document.getElementById('booking-form');
+    const submitButton = document.getElementById('submit-button');
+    const loader = document.getElementById('loader');
+    const successMessage = document.getElementById('success-message');
+    
+    bookingForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      // Hide submit button, show loader
+      submitButton.classList.add('hidden');
+      loader.classList.remove('hidden');
+      
+      // Form data
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        eventDate: document.getElementById('event-date').value,
+        eventLocation: document.getElementById('event-location').value,
+        serviceType: document.getElementById('service-type').value,
+        message: document.getElementById('message').value
+      };
+      
+      // Store in localStorage for persistence
+      localStorage.setItem('bookingFormData', JSON.stringify(formData));
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Hide loader, show success message
+        loader.classList.add('hidden');
+        successMessage.classList.remove('hidden');
+        
+        // Reset form after delay
+        setTimeout(() => {
+          bookingForm.reset();
+          successMessage.classList.add('hidden');
+          submitButton.classList.remove('hidden');
+        }, 5000);
+      }, 1500);
+    });
+  </script>
+
+  <!-- Google Analytics Placeholder -->
+  <script>
+    /* 
+    This would be replaced with actual Google Analytics code:
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    */
+  </script>
+</body>
+</html>
